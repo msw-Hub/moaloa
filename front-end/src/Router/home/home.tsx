@@ -46,6 +46,11 @@ function Home() {
           <h1 className="lg:text-[3.5rem] text-[3rem] font-extrabold logotext text-blue-400 dark:text-white">MoaLoa</h1>
           <h2 className="text opacity-50">로스트아크 도구 모음 사이트</h2>
         </div>
+        {/*서비스 종료 안내*/}
+        <div role="note" className="content-box p-4 mx-4 max-w-xl text-center break-keep">
+          <p className="font-bold">2026년 12월 24일 서비스를 종료했습니다.</p>
+          <p className="text-sm mt-1">로스트아크의 게임 구조가 바뀌어 시세 정보를 제공할 수 없게 되었습니다. 경매계산은 계속 이용할 수 있습니다.</p>
+        </div>
         {/*메뉴*/}
         <div className="flex flex-col justify-center items-center gap-2">
           <span className="text-xl font-semibold">기능</span>

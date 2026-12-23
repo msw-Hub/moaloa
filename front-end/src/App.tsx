@@ -1,24 +1,28 @@
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import useDarkMode from "./hooks/useDarkMode";
-import GemSearch from "./Router/gemSearch/GemSearch";
-import { useDispatch, useSelector } from "react-redux";
-import { Modal } from "./components/modal";
-import Craft from "./Router/craft/Craft";
-import CraftDetail from "./Router/craft/CraftDetail";
-import { RootState } from "./store/store";
-import { setApiKey } from "./store/apiKey";
+// import GemSearch from "./Router/gemSearch/GemSearch";
+// import { useDispatch, useSelector } from "react-redux";
+// import { Modal } from "./components/modal";
+// import Craft from "./Router/craft/Craft";
+// import CraftDetail from "./Router/craft/CraftDetail";
+// import { RootState } from "./store/store";
+// import { setApiKey } from "./store/apiKey";
 import { useState } from "react";
 import Auction from "./Router/auction/auction";
 import { AlertText } from "./hooks/useAlert";
-import Material from "./Router/material/material";
+// import Material from "./Router/material/material";
 import Home from "./Router/home/home";
+import Maintenance from "./Router/maintenance/Maintenance";
+
+// 2026-12-24 서비스 종료: 서버 데이터가 필요한 화면은 종료 안내로 바꾸고, 서버 없이 동작하는 경매계산만 남겼다.
+// 주석 처리한 import와 라우트는 이전 화면 기록이다.
 
 function App() {
   const location = useLocation();
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
-  const apiKey = useSelector<RootState, string[]>((state) => state.apiKeys.apiKey);
-  const [apiKeyModalOpen, setApiKeyModalOpen] = useState(false); //api모달
+  // const apiKey = useSelector<RootState, string[]>((state) => state.apiKeys.apiKey);
+  // const [apiKeyModalOpen, setApiKeyModalOpen] = useState(false); //api모달
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false); //모바일용 메뉴바
   const [darkMode, setDarkMode] = useDarkMode(); //다크모드
 
@@ -104,9 +108,10 @@ function App() {
         </div>
         {/*다크모드 / api키 버튼*/}
         <div className=" flex items-center justify-center mx-6 gap-5">
+          {/* 서비스 종료로 API 키 입력을 받지 않는다
           <button onClick={() => setApiKeyModalOpen(true)} className="navBtn flex items-center justify-center">
             API키
-          </button>
+          </button> */}
           <button
             aria-label="다크모드"
             onClick={(): void => {
@@ -116,10 +121,9 @@ function App() {
             {darkMode === true ? <i className="xi-moon xi-x"></i> : <i className="xi-brightness xi-x"></i>}
           </button>
         </div>
-        {/*api모달*/}
+        {/* api모달 (서비스 종료로 사용하지 않음)
         <Modal isOpen={apiKeyModalOpen} onClose={() => setApiKeyModalOpen(false)}>
           <div className="sm:text-sm text-xs flex flex-col items-center bg-light dark:bg-ctdark text-ctdark dark:text-light rounded-md p-8 md:w-[500px] w-[350px] gap-2">
-            {/* API KEY 입력 5칸 */}
             <div className="w-full flex justify-between items-center">
               <span className="sm:text-base text-sm font-bold">API키 입력</span>
               <button onClick={() => window.open("https://developer-lostark.game.onstove.com/", "_blank")} className="btn py-2 px-4">
@@ -148,7 +152,7 @@ function App() {
               닫기
             </button>
           </div>
-        </Modal>
+        </Modal> */}
         {/*모바일용 메뉴바 */}
       </nav>
       <div className="min-h-screen flex flex-col justify-between items-center">
@@ -162,17 +166,17 @@ function App() {
             {/*메인페이지*/}
             <Route path="/" element={<Home></Home>}></Route>
             {/*보석 검색 페이지*/}
-            {/* <Route path="/gemsearch" element={<Maintenance></Maintenance>}></Route> */}
-            <Route path="/gemsearch" element={<GemSearch></GemSearch>}></Route>
+            <Route path="/gemsearch" element={<Maintenance></Maintenance>}></Route>
+            {/* <Route path="/gemsearch" element={<GemSearch></GemSearch>}></Route> */}
             {/*영지 제작 페이지*/}
-            {/* <Route path="/craft" element={<Maintenance></Maintenance>}></Route> */}
-            <Route path="/craft" element={<Craft></Craft>}></Route>
+            <Route path="/craft" element={<Maintenance></Maintenance>}></Route>
+            {/* <Route path="/craft" element={<Craft></Craft>}></Route> */}
             {/*영지 제작 페이지 detail*/}
-            {/* <Route path="/craft/:id" element={<Maintenance></Maintenance>}></Route> */}
-            <Route path="/craft/:id" element={<CraftDetail></CraftDetail>}></Route>
+            <Route path="/craft/:id" element={<Maintenance></Maintenance>}></Route>
+            {/* <Route path="/craft/:id" element={<CraftDetail></CraftDetail>}></Route> */}
             {/*생활 재료 판매 페이지*/}
-            {/* <Route path="/material" element={<Maintenance></Maintenance>}></Route> */}
-            <Route path="/material" element={<Material></Material>}></Route>
+            <Route path="/material" element={<Maintenance></Maintenance>}></Route>
+            {/* <Route path="/material" element={<Material></Material>}></Route> */}
             {/*경매 계산 페이지*/}
             <Route path="/auction" element={<Auction></Auction>}></Route>
           </Routes>
