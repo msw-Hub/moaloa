@@ -49,7 +49,7 @@ function Home() {
         {/*서비스 종료 안내*/}
         <div role="note" className="content-box p-4 mx-4 max-w-xl text-center break-keep">
           <p className="font-bold">2026년 12월 24일 서비스를 종료했습니다.</p>
-          <p className="text-sm mt-1">로스트아크의 게임 구조가 바뀌어 시세 정보를 제공할 수 없게 되었습니다. 경매계산은 계속 이용할 수 있습니다.</p>
+          <p className="text-sm mt-1">로스트아크 2부 업데이트로 경매장과 전리품 경매가 없어지는 등 게임 구조가 바뀌어, 시세와 경매 계산 기능을 더 이상 제공할 수 없게 되었습니다.</p>
         </div>
         {/*메뉴*/}
         <div className="flex flex-col justify-center items-center gap-2">

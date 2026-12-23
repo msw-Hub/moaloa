@@ -8,13 +8,13 @@ import useDarkMode from "./hooks/useDarkMode";
 // import { RootState } from "./store/store";
 // import { setApiKey } from "./store/apiKey";
 import { useState } from "react";
-import Auction from "./Router/auction/auction";
+// import Auction from "./Router/auction/auction";
 import { AlertText } from "./hooks/useAlert";
 // import Material from "./Router/material/material";
 import Home from "./Router/home/home";
 import Maintenance from "./Router/maintenance/Maintenance";
 
-// 2026-12-24 서비스 종료: 서버 데이터가 필요한 화면은 종료 안내로 바꾸고, 서버 없이 동작하는 경매계산만 남겼다.
+// 2026-12-24 서비스 종료: 모든 기능 화면을 종료 안내로 바꿨다. 경매계산도 게임에서 경매가 없어져 함께 종료했다.
 // 주석 처리한 import와 라우트는 이전 화면 기록이다.
 
 function App() {
@@ -178,7 +178,8 @@ function App() {
             <Route path="/material" element={<Maintenance></Maintenance>}></Route>
             {/* <Route path="/material" element={<Material></Material>}></Route> */}
             {/*경매 계산 페이지*/}
-            <Route path="/auction" element={<Auction></Auction>}></Route>
+            <Route path="/auction" element={<Maintenance></Maintenance>}></Route>
+            {/* <Route path="/auction" element={<Auction></Auction>}></Route> */}
           </Routes>
         </div>
         <footer className="sm:text-sm text-xs font-semibold flex flex-col justify-center text-center items-center py-6">
